@@ -1,3 +1,6 @@
+export const DEFAULT_API_URL =
+  'https://script.google.com/macros/s/AKfycbz2cvaTHTuo1QuV_ZrfCRyRcd0pccO9U0zgj1H8thX6dQ5SnhYLZa59tugoqQQr-Whp/exec';
+
 export const STORAGE_KEYS = {
   API_URL: 'cp_fornecedores_api_url',
   THEME: 'cp_fornecedores_theme',
@@ -6,16 +9,14 @@ export const STORAGE_KEYS = {
 };
 
 export function getApiUrl() {
-  return (localStorage.getItem(STORAGE_KEYS.API_URL) || '').trim();
+  const saved = localStorage.getItem(STORAGE_KEYS.API_URL);
+  if (saved !== null) return saved.trim();
+  return DEFAULT_API_URL;
 }
 
 export function setApiUrl(url) {
   const clean = (url || '').trim();
-  if (clean) {
-    localStorage.setItem(STORAGE_KEYS.API_URL, clean);
-  } else {
-    localStorage.removeItem(STORAGE_KEYS.API_URL);
-  }
+  localStorage.setItem(STORAGE_KEYS.API_URL, clean);
 }
 
 export function isOnlineMode() {
